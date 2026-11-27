@@ -1,0 +1,10 @@
+# Build output
+solved/.gradle/
+solved/build/
+solved/app/build/
+solved/local.properties
+solved/.idea/
+solved/*.iml
+solved/.DS_Store
+.DS_Store
+__pycache__/

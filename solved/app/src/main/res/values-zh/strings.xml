@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="breadth_title">D10 — 控件、文件与横屏</string>
+    <string name="breadth_show">显示所选值</string>
+    <string name="breadth_save">保存文件</string>
+    <string name="breadth_load">读取文件</string>
+    <string name="breadth_note_hint">备注</string>
+    <string name="breadth_option_a">选项 A</string>
+    <string name="breadth_option_b">选项 B</string>
+    <string name="breadth_check">启用</string>
+    <string name="breadth_status">就绪</string>
+</resources>

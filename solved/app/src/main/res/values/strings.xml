@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">EE5415 Test Lab</string>
+
+    <string name="lab_title">EE5415 Programming Test Lab</string>
+    <string name="lab_subtitle">Eight independent drill modules. Read README.md before starting.</string>
+    <string name="open_form">D1/D3 — Form → Result</string>
+    <string name="open_list">D2/D4 — List → Persistence</string>
+    <string name="open_network">D6 — Threads + JSON</string>
+    <string name="open_fragments">D7 — Fragments</string>
+    <string name="open_ui">D8 — Menu, dialog, notification</string>
+    <string name="open_background">D9 — Service + receiver</string>
+    <string name="open_breadth">D10 — Widgets, files, landscape</string>
+    <string name="open_testing">D11 — JUnit / TDD</string>
+
+    <string name="form_title">D1/D3 — Form → Result</string>
+    <string name="bill_hint">Bill amount</string>
+    <string name="people_hint">People</string>
+    <string name="tip_hint">Tip %</string>
+    <string name="calculate">Calculate</string>
+    <string name="output_hint">Result appears here</string>
+
+    <string name="list_title">D2/D4 — List → Persistence</string>
+    <string name="add_sample">Add sample item</string>
+    <string name="list_empty">No items yet</string>
+
+    <string name="network_title">D6 — Threads + JSON</string>
+    <string name="network_load">Load rates (res/raw)</string>
+    <string name="network_load_url">Load from URL (optional)</string>
+    <string name="network_status">Ready</string>
+
+    <string name="fragments_title">D7 — Fragments</string>
+    <string name="fragments_demo_text">Demo fragment</string>
+    <string name="fragments_static_text">Static fragment (provided)</string>
+    <string name="fragments_dynamic_text">Dynamic fragment</string>
+    <string name="fragments_replace">Replace dynamic fragment</string>
+
+    <string name="ui_title">D8 — Menu, dialog, notification</string>
+    <string name="ui_dialog">Show dialog</string>
+    <string name="ui_notify">Show notification</string>
+    <string name="ui_status">Ready</string>
+    <string name="menu_about">About</string>
+    <string name="dialog_title">D8 dialog</string>
+    <string name="dialog_message">This is the dialog body.</string>
+    <string name="notification_title">D8 notification</string>
+    <string name="notification_text">The notification works.</string>
+
+    <string name="background_title">D9 — Service + receiver</string>
+    <string name="background_start">Start service</string>
+    <string name="background_stop">Stop service</string>
+    <string name="background_register">Register receiver</string>
+    <string name="background_status">Ready</string>
+
+    <string name="breadth_title">D10 — Widgets, files, landscape</string>
+    <string name="breadth_show">Show values</string>
+    <string name="breadth_save">Save file</string>
+    <string name="breadth_load">Load file</string>
+    <string name="breadth_note_hint">Note</string>
+    <string name="breadth_option_a">Option A</string>
+    <string name="breadth_option_b">Option B</string>
+    <string name="breadth_check">Enabled</string>
+    <string name="breadth_status">Ready</string>
+
+    <string name="testing_title">D11 — JUnit / TDD</string>
+    <string name="testing_explanation">Run ./gradlew testDebugUnitTest. The red test expects 27.5. Implement SplitCalculator until both the test and this screen show 27.5.</string>
+    <string name="testing_result">perPerson(100, 4, 10) = %1$s</string>
+</resources>

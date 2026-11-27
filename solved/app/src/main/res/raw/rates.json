@@ -1,0 +1,5 @@
+{
+  "usd": {"rate": 0.127, "inverseRate": 7.85},
+  "eur": {"rate": 0.118, "inverseRate": 8.47},
+  "jpy": {"rate": 19.2, "inverseRate": 0.052}
+}

@@ -1,0 +1,4 @@
+// Match the course's known-good AGP, but use AndroidX for a fresh project.
+plugins {
+    id 'com.android.application' version '7.3.1' apply false
+}
