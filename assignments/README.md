@@ -1,5 +1,20 @@
 # assignments/ — code tours of A02–A05
 
+## Start with the exam cards
+
+Four condensed cards, one per assignment, written for use during the exam. Each is one
+page: the flow in 60 seconds, a "find it fast" anchor list, the code, the checklist.
+They link to the full tours below for line-level detail.
+
+| Card | Use it when the paper says |
+|---|---|
+| [A02 — two screens](tutorials/exam/a02_bmi_exam.md) | form, calculation, second screen |
+| [A03 — branch and table](tutorials/exam/a03_enhanced_bmi_exam.md) | dropdown, age bracket, lookup table, state across rotation |
+| [A04 — API](tutorials/exam/a04_ai_api_exam.md) | "call an API", "fetch JSON", "do not freeze the screen" |
+| [A05 — storage](tutorials/exam/a05_storage_exam.md) | "remember", "history", "a list that survives restart" |
+
+## Full code tours
+
 These are the coursework code tours, copied from the private course checkout where the
 original Android projects live. They explain **how each assignment was built** — file by
 file, with line references and checkpoints.

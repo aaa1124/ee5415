@@ -36,6 +36,7 @@ heading inside a page; the page then has the full listing.
 | drawer | [08-dialogs-menus-notification](08-dialogs-menus-notification.md) |
 | dropdown | [02-ui-layouts-widgets](02-ui-layouts-widgets.md) |
 | error | [13-errors-debugging](13-errors-debugging.md) |
+| exam card | [assignments/README](assignments/README.md) |
 | exception | [13-errors-debugging](13-errors-debugging.md) |
 | executor | [06-threading-handler-executor](06-threading-handler-executor.md) |
 | extra | [03-activity-intent-navigation](03-activity-intent-navigation.md) |
@@ -87,12 +88,12 @@ heading inside a page; the page then has the full listing.
 
 ## Coursework tours
 
-| Tour | Covers |
-|---|---|
-| [A02 — BMI](assignments/tutorials/a02_bmi.md) | Two screens, extras, validation |
-| [A03 — Enhanced BMI](assignments/tutorials/a03_enhanced_bmi.md) | Age/gender branch, prefs, dialog |
-| [A04 — BMI + AI API](assignments/tutorials/a04_ai_api.md) | MVP, HTTP POST, JSON (**AI part banned in the exam**) |
-| [A05 — BMI + storage](assignments/tutorials/a05_storage.md) | SQLite upsert, date query, history list |
+| Card (start here) | Full tour | Covers |
+|---|---|---|
+| [A02 exam card](assignments/tutorials/exam/a02_bmi_exam.md) | [A02](assignments/tutorials/a02_bmi.md) | Two screens, extras, validation |
+| [A03 exam card](assignments/tutorials/exam/a03_enhanced_bmi_exam.md) | [A03](assignments/tutorials/a03_enhanced_bmi.md) | Dropdown, age branch, table, prefs |
+| [A04 exam card](assignments/tutorials/exam/a04_ai_api_exam.md) | [A04](assignments/tutorials/a04_ai_api.md) | MVP, HTTP POST, JSON, retry (**AI part banned in the exam**) |
+| [A05 exam card](assignments/tutorials/exam/a05_storage_exam.md) | [A05](assignments/tutorials/a05_storage.md) | SQLite upsert, date query, history list |
 
 
 ## Every heading
