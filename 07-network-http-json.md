@@ -79,7 +79,7 @@ Cleartext (`http://`) is blocked by default when `targetSdkVersion` is 28 or hig
 
 **Traps**
 
-- `INTERNET` goes under `<manifest>`, not inside `<application>`; a misplaced tag is ignored.
+- `INTERNET` goes under `<manifest>`, not inside `<application>`; a misplaced tag does not grant the permission.
 - On API 28+ an `http://` URL fails with `IOException: Cleartext HTTP traffic to ... not permitted`, not with a timeout.
 - A missing `android:exported` on the launcher Activity fails the build on `targetSdk` 31+.
 - `usesCleartextTraffic` is ignored below API 23; those devices allow cleartext anyway.
@@ -245,7 +245,7 @@ public class NetworkActivity extends AppCompatActivity {
             try {
                 String body = httpGet(address);
                 prefs.edit().putString(KEY_LAST_BODY, body).apply();
-                text = "HTTP 200 - " + body.length() + " chars\n\n" + format(body);
+                text = "HTTP 2xx - " + body.length() + " chars\n\n" + format(body);
             } catch (Exception e) {
                 text = offlineText(e);
             }
@@ -485,7 +485,7 @@ The response code is the only reliable signal of success. `getInputStream()` on 
 
 **Check it works**
 
-- Tap **GET and parse** with the default URL: "HTTP 200 - N chars", then rows such as `usd = 0.1270`.
+- Tap **GET and parse** with the default URL: "HTTP 2xx - N chars", then rows such as `usd = 0.1270`.
 - Put the emulator in airplane mode and tap again: "Offline - showing cached response." with the same rows and the exception text.
 - On a fresh install with airplane mode on: "Network failed: ... No cached response." and no crash.
 - Type `https://example.com` (HTML): "Not JSON: ..." and no crash.
@@ -536,7 +536,7 @@ setRequestMethod("POST") -> setDoOutput(true) -> Content-Type header
 
 ## 6. Pattern: JSON with `org.json`
 
-`org.json` is part of the Android framework: no Gradle line, no download. It parses into `JSONObject` for `{...}` and `JSONArray` for `[...]`.
+`org.json` is part of the Android framework: no Gradle line, no download. It parses an object into `JSONObject` and an array into `JSONArray`.
 
 | The body | The call |
 |---|---|
@@ -546,7 +546,7 @@ setRequestMethod("POST") -> setDoOutput(true) -> Content-Type header
 | `[{"code":"USD"}]` | `new JSONArray(body).getJSONObject(0).getString("code")` |
 | optional key | `optString("x", "")`, `optDouble("x", 0)`, `optJSONArray("x")` |
 
-The inclusive `format` in the Activity accepts all three common roots, so an unknown endpoint still displays something:
+The `format` method in the Activity accepts all three common roots, so an unknown endpoint still displays something:
 
 - root array → `appendArray`
 - root object with a `rates` array → `appendArray`
@@ -562,7 +562,7 @@ The inclusive `format` in the Activity accepts all three common roots, so an unk
 
 **What to change**
 
-- Point `format` at the paper's keys: replace `optDouble("rate", ...)` with the key you actually need.
+- Point `format` at the paper's keys: replace `optDouble("rate", 0)` with the key you actually need.
 - If a number arrives as a string (`"7.85"`), `getDouble`/`optDouble` still parse it; if it arrives with a currency symbol, strip it first.
 - To show a single value instead of a list, return `root.getString("key")` from `format` and skip the helpers.
 
@@ -576,9 +576,9 @@ The inclusive `format` in the Activity accepts all three common roots, so an unk
 **Traps**
 
 - `new JSONObject("[...]")` throws; arrays need `new JSONArray(...)`.
-- `getString("rate")` on a numeric value returns its string form, but `getInt` on `0.127` throws or truncates; match the type.
+- `getString("rate")` on a numeric value returns its string form, but `getInt` on `0.127` truncates to 0; match the type.
 - Iterating `keys()` gives no order; sort the output yourself if the paper wants alphabetical order.
-- A UTF-8 BOM or leading whitespace breaks `startsWith("["); `trim()` first.
+- A UTF-8 BOM or leading whitespace breaks the `startsWith("[")` check; call `trim()` first.
 
 ## 7. Pattern: offline and error fallback
 
@@ -602,7 +602,7 @@ Lab networks fail: the proxy blocks the host, the emulator loses DNS, the endpoi
 **What to change**
 
 - Cache per URL if the paper fetches more than one endpoint (key = the URL).
-- For a hardcoded offline list, return it when `prefs.getString(...)` is null instead of the "No cached response" message.
+- For a hardcoded offline list, return it when `prefs.getString("last_body", null)` is null instead of the "No cached response" message.
 - Show the error text in a smaller line under the data so the marker can see both.
 
 **Check it works**

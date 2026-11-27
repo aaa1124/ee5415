@@ -15,11 +15,11 @@
 | Pick any number | `setMultiChoiceItems` | 2 |
 | A form inside a dialog | `setView(inflated layout)` | 2 |
 | Pick a date / a time | `DatePickerDialog` / `TimePickerDialog` | 3 |
-| A 3-dot overflow menu | options menu + `Toolbar` | 4, 5 |
-| Long-press actions | context menu | 6 |
-| A menu under a button | `PopupMenu` | 7 |
-| A status-bar message | channel + `NotificationCompat` + `notify` | 8 |
-| A side drawer | `DrawerLayout` + `NavigationView` | 9 |
+| A 3-dot overflow menu | options menu + `Toolbar` | 4 |
+| Long-press actions | context menu | 5 |
+| A menu under a button | `PopupMenu` | 6 |
+| A status-bar message | channel + `NotificationCompat` + `notify` | 7 |
+| A side drawer | `DrawerLayout` + `NavigationView` | 8 |
 
 **Files on this page**
 
@@ -395,17 +395,17 @@ Both dialogs are framework classes (`android.app`), not AndroidX; they still pic
 
 - Format the result the way the paper wants: `%04d-%02d-%02d` for SQLite-style dates, `%02d:%02d` for times.
 - To pre-select a stored date, parse it into a `Calendar` and pass its fields instead of `now`.
-- For a date range, add `datePicker.setMaxDate(...)` after `show()`; the dialog's `getDatePicker()` returns the widget.
+- For a date range, call `dialog.getDatePicker().setMaxDate(System.currentTimeMillis())` on the shown `DatePickerDialog`.
 
 **Check it works**
 
 - **Pick a date** opens on today; choosing 5 Dec 2026 sets "Date: 2026-12-05".
 - **Pick a time** opens in 24-hour mode on the current time; choosing 14:05 sets "Time: 14:05".
-- Rotating with a picker open closes it without a crash (the Activity is recreated).
+- Rotating with a picker open dismisses the dialog when the Activity is recreated; no crash.
 
 **Traps**
 
-- Printing `month` without `+ 1` gives the previous month.
+- Printing `month` without `+ 1` prints one month too low: January prints as 0, December as 11.
 - `Calendar.HOUR` is 12-hour and returns 0–11; use `HOUR_OF_DAY` for storage.
 - Storing the display string instead of the fields breaks sorting; store `year * 10000 + (month + 1) * 100 + day` or an ISO string.
 - The listener runs after the dialog closes; do not call `dismiss()` on it again.
@@ -657,7 +657,7 @@ item tap:                 onContextItemSelected(item) -> compare item.getItemId(
 **Traps**
 
 - Forgetting `registerForContextMenu` means no long-press menu at all.
-- A `TextView` needs `clickable`/`longClickable` or a registered listener to receive the press; `registerForContextMenu` sets the listener, so it works.
+- `registerForContextMenu` sets the long-click listener for you; a `TextView` does not need `longClickable` in XML.
 - `onContextItemSelected` fires for items from other menus too; check the id before acting.
 - Returning `false` lets the event fall through to the superclass, which usually means nothing happens.
 
@@ -863,7 +863,7 @@ Below API 26 no channel is created, and the builder's channel id is ignored, whi
 
 - Change the title, text, channel name and icon.
 - Use a different `NOTIFICATION_ID` per notification if they should stack; the same id replaces the previous one.
-- If the paper wants a tap action, add a `PendingIntent` with `setContentIntent(...)`; without one, tapping only opens the app's task.
+- If the paper wants a tap action, add a `PendingIntent` with `setContentIntent(...)`; without one, tapping the notification does nothing.
 - To cancel all, `manager.cancelAll()`.
 
 **Check it works**
@@ -877,7 +877,7 @@ Below API 26 no channel is created, and the builder's channel id is ignored, whi
 
 - Without `setSmallIcon` the notification is rejected or shown blank.
 - A missing channel on API 26+ means `notify` silently does nothing.
-- Posting right after `requestPermissions` fails because the grant has not arrived yet.
+- Posting right after `requestPermissions` does nothing, because the grant has not arrived yet.
 - Using `Manifest.permission.POST_NOTIFICATIONS` on `compileSdk 32` does not compile; use the string.
 
 ## 8. Pattern: DrawerLayout + NavigationView
@@ -1031,7 +1031,7 @@ public class DrawerActivity extends AppCompatActivity {
 
 `setDisplayHomeAsUpEnabled(true)` turns the toolbar's title into an up arrow. That arrow sends `android.R.id.home` to `onOptionsItemSelected`, which is where the drawer is opened — this is the standard hamburger wiring and needs no custom drawable.
 
-`onBackPressed` checks the drawer first: Back should close an open drawer rather than leave the screen. `GravityCompat.START` is `Gravity.LEFT` in LTR and `RIGHT` in RTL, so the drawer follows the locale.
+`onBackPressed` checks the drawer first: Back should close an open drawer rather than leave the screen. `GravityCompat.START` resolves to the left edge in LTR and the right edge in RTL, so the drawer follows the locale.
 
 `NavigationView` comes from the Material library even though the theme stays AppCompat; the dependency is what matters, not the theme family.
 
@@ -1041,8 +1041,8 @@ public class DrawerActivity extends AppCompatActivity {
 
 - To make this the app shell, move the launcher `<intent-filter>` to `DrawerActivity`.
 - Replace the three items with the paper's screens; keep one `startActivity` per item.
-- Add a `app:headerLayout="@layout/nav_header"` to the `NavigationView` if the paper wants a profile header.
-- For a permanent drawer on tablets, use `android:layout_gravity="start"` plus `DrawerLayout.LOCK_MODE_LOCKED_OPEN`; skip it for the exam.
+- Add an `app:headerLayout="@layout/nav_header"` to the `NavigationView` if the paper wants a profile header.
+- For a permanent drawer on tablets, call `drawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_OPEN)`; skip it for the exam.
 
 **Check it works**
 
@@ -1055,7 +1055,7 @@ public class DrawerActivity extends AppCompatActivity {
 **Traps**
 
 - Without `layout_gravity="start"` the `NavigationView` is not a drawer.
-- `NavigationView` needs the Material dependency; the build fails with "unresolved reference" otherwise.
+- `NavigationView` needs the Material dependency; without it the Java import and the XML tag do not resolve.
 - A theme with an action bar plus a `Toolbar` gives two bars; keep `NoActionBar`.
 - Calling `openDrawer` before `setContentView` (or before the layout is attached) does nothing.
 

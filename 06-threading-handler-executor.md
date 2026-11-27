@@ -15,7 +15,7 @@
 | How does the result get back? | `Handler(Looper.getMainLooper()).post(...)` or `runOnUiThread(...)`. |
 | Where is the executor created? | Once, as an Activity field. |
 | Where is it stopped? | `onDestroy()`, with `shutdownNow()`. |
-| What guards a late callback? | `if (isFinishing() || isDestroyed()) return;` |
+| What guards a late callback? | `isFinishing()` / `isDestroyed()` check |
 
 **Pattern picker**
 
@@ -117,7 +117,7 @@ The check is about the **view hierarchy's** thread, which for a normal app is th
 **Check it works**
 
 - The app installs and opens on the executor screen; the title bar reads "Threads".
-- `adb shell dumpsys activity activities | grep mResumedActivity` shows `.ThreadsActivity` (or the launcher screen you kept).
+- Only one launcher icon exists; `AsyncTaskActivity` has no intent filter, so it can only be opened with an Intent.
 
 **Traps**
 
@@ -625,20 +625,20 @@ public class AsyncTaskActivity extends AppCompatActivity {
 
 The four callbacks are the whole contract: `onPreExecute` (main) → `doInBackground` (worker, `publishProgress` allowed) → `onProgressUpdate` (main) → `onPostExecute` (main). Only `doInBackground` is off the UI thread, so only it may block, and it may not touch views.
 
-`AsyncTask` was deprecated in API 30 because the task is tied to one Activity instance: rotation destroys that instance while the task keeps running, and `onPostExecute` then writes to a dead view. `cancel(true)` plus the `isCancelled()` check is the minimum defence. Since API 11 tasks also run **serially** on one background thread unless you pass an explicit executor, so it is not a parallelism tool.
+`AsyncTask` was deprecated in API 30 because the task is tied to one Activity instance: rotation destroys that instance while the task keeps running, and `onPostExecute` then writes to a dead view. `cancel(true)` plus the `isCancelled()` check is the minimum defence. Since API 11, tasks also run **serially** on one background thread unless you pass an explicit executor, so it is not a parallelism tool.
 
 </details>
 
 **What to change**
 
-- Replace the loop in `doInBackground` with the real work; call `publishProgress(0..100)` only if you need a bar.
+- Replace the loop in `doInBackground` with the real work; call `publishProgress(20)`, `publishProgress(40)` and so on only if you need a bar.
 - Return the type your screen needs, and update the `onPostExecute` parameter to match.
-- Change `AsyncTask<Void, Integer, String>` consistently in all three places if you change the types.
+- Change `AsyncTask<Void, Integer, String>` consistently: the `extends` clause and each callback's parameter type.
 
 **Check it works**
 
 - Tap **Start AsyncTask**: status "Working...", bar advances 20 → 40 → 60 → 80, then "AsyncTask done after 4 steps" and the bar hides.
-- Press Back mid-run: no crash and no "Activity has leaked" warning (the task was cancelled).
+- Press Back mid-run: no crash and no `onPostExecute` on the destroyed instance (the task was cancelled).
 - Rotate mid-run: same, because `onDestroy` cancels the old task.
 
 **Traps**
@@ -681,7 +681,7 @@ A coroutine suspends rather than blocking: the function gives up its thread at `
 
 A background task does not survive rotation with its Activity. The old instance is destroyed, the task finishes, `showResult` sees `isDestroyed()` and drops the result, and the new instance shows "Ready". That is safe, but the user loses the answer.
 
-If the paper rotates or Backgrounds the app mid-load, persist the result where the new instance can read it: write it to a file, a preference or SQLite inside the worker **before** posting, and read it in `onCreate`. A `ViewModel` also survives rotation, but not process death, so it does not replace storage.
+If the paper rotates or backgrounds the app mid-load, persist the result where the new instance can read it: write it to a file, a preference or SQLite inside the worker **before** posting, and read it in `onCreate`. A `ViewModel` also survives rotation, but not process death, so it does not replace storage.
 
 **Symptom → cause**
 

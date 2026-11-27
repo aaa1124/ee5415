@@ -443,7 +443,7 @@ public class MainActivity extends AppCompatActivity {
 ```
 
 **What to change:** the inner `LinearLayout` content; keep exactly one direct child.
-**Check it works:** shorten the emulator window or add lines; the text scrolls, the title stays at the top of the content.
+**Check it works:** shorten the emulator window or add lines; the text scrolls inside the page.
 **Traps:**
 - Two direct children fail at inflation: `ScrollView can host only one direct child`.
 - A child with `match_parent` height fills the viewport and cannot scroll; use `wrap_content`.
@@ -506,7 +506,7 @@ public class MainActivity extends AppCompatActivity {
 ```
 
 **What to change:** the anchors and `0dp` widths; every view needs at least one horizontal and one vertical constraint.
-**Check it works:** title and field span the padded width; the button is centred under the field; the footer sits on the bottom edge.
+**Check it works:** title and field span the padded width; the button is centred under the field.
 **Traps:**
 - `0dp` means "match constraints", not zero: it needs both start and end (or top and bottom) anchors.
 - A view with no vertical constraint jumps to the top-left (0,0).
@@ -546,7 +546,7 @@ Each `layout_constraint<Side>_to<Side>Of` pins an edge to an anchor. Two anchors
 
 ## Widget playground (complete files)
 
-`res/layout/activity_main.xml` — complete file with every widget on this page.
+`res/layout/activity_main.xml` — complete file with the input widgets used below.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -698,7 +698,7 @@ Each `layout_constraint<Side>_to<Side>Of` pins an edge to an anchor. Two anchors
 </resources>
 ```
 
-`MainActivity.java` — complete file that reads every control.
+`MainActivity.java` — complete file that reads every control in that layout.
 
 ```java
 package com.example.lab;
@@ -925,9 +925,8 @@ ImageView image = findViewById(R.id.image);
 image.setImageResource(R.drawable.ic_star);
 image.setContentDescription(getString(R.string.cd_star));
 
-boolean showingHeart = false;
-showingHeart = !showingHeart;
-image.setImageResource(showingHeart ? R.drawable.ic_heart : R.drawable.ic_star);
+// later: swap to the other bundled image
+image.setImageResource(R.drawable.ic_heart);
 ```
 
 **What to change:** `src`, `scaleType` (`centerCrop` fills and crops, `fitCenter` fits inside), and the two drawable ids.
@@ -940,7 +939,7 @@ image.setImageResource(showingHeart ? R.drawable.ic_heart : R.drawable.ic_star);
 
 <details><summary>Why</summary>
 
-`ImageView` draws a drawable scaled by `scaleType`; `setImageResource` replaces `src` and redraws.
+`ImageView` draws a drawable scaled by `scaleType`; `setImageResource` replaces `src` and requests a redraw.
 
 </details>
 
@@ -1178,6 +1177,7 @@ seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
 ```java
 RatingBar rating = findViewById(R.id.rating);
 float stars = rating.getRating();
+TextView output = findViewById(R.id.output);
 rating.setOnRatingBarChangeListener((bar, value, fromUser) ->
         output.setText("Stars: " + value));
 ```
@@ -1527,7 +1527,9 @@ A Toast is a system window, not a view; it shows briefly and ignores taps.
 
 ```java
 Snackbar.make(findViewById(R.id.root), R.string.msg_saved, Snackbar.LENGTH_LONG)
-        .setAction(R.string.action_undo, v -> output.setText(""))
+        .setAction(R.string.action_undo, v -> {
+            // undo the action here
+        })
         .show();
 ```
 
