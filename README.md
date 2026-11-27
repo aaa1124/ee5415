@@ -1,5 +1,7 @@
 # EE5415 — Android build reference
 
+**`github.com/aaa1124/ee5415`** — bookmark this, then open `FIND.md`.
+
 **Purpose.** A search-and-copy reference for the Week 13 programming exam: a new Android app, built from an empty project, at tutorial complexity, in three hours.
 
 **How to use it.** Open [`FIND.md`](FIND.md), press `Ctrl+F`, type the thing you need — `sqlite`, `spinner`, `rotate`, `list blank` — and jump. If you do not know the word, open [`14-requirement-router.md`](14-requirement-router.md) and read the paper sentence.
