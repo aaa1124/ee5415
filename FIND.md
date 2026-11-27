@@ -20,11 +20,17 @@ heading inside a page; the page then has the full listing.
 
 | Type | Page |
 |---|---|
+| a02 | [assignments/tutorials/a02_bmi](assignments/tutorials/a02_bmi.md) |
+| a03 | [assignments/tutorials/a03_enhanced_bmi](assignments/tutorials/a03_enhanced_bmi.md) |
+| a04 | [assignments/tutorials/a04_ai_api](assignments/tutorials/a04_ai_api.md) |
+| a05 | [assignments/tutorials/a05_storage](assignments/tutorials/a05_storage.md) |
 | adapter | [04-recyclerview-list](04-recyclerview-list.md) |
 | api | [07-network-http-json](07-network-http-json.md) |
+| assignment | [assignments/README](assignments/README.md) |
 | background | [06-threading-handler-executor](06-threading-handler-executor.md) |
 | binding | [01-setup-gradle-manifest](01-setup-gradle-manifest.md) |
 | blank list | [04-recyclerview-list](04-recyclerview-list.md) |
+| bmi | [assignments/tutorials/a02_bmi](assignments/tutorials/a02_bmi.md) |
 | crash | [13-errors-debugging](13-errors-debugging.md) |
 | dialog | [08-dialogs-menus-notification](08-dialogs-menus-notification.md) |
 | drawer | [08-dialogs-menus-notification](08-dialogs-menus-notification.md) |
@@ -78,6 +84,16 @@ heading inside a page; the page then has the full listing.
 | validation | [02-ui-layouts-widgets](02-ui-layouts-widgets.md) |
 | viewmodel | [12-architecture](12-architecture.md) |
 | widget | [02-ui-layouts-widgets](02-ui-layouts-widgets.md) |
+
+## Coursework tours
+
+| Tour | Covers |
+|---|---|
+| [A02 — BMI](assignments/tutorials/a02_bmi.md) | Two screens, extras, validation |
+| [A03 — Enhanced BMI](assignments/tutorials/a03_enhanced_bmi.md) | Age/gender branch, prefs, dialog |
+| [A04 — BMI + AI API](assignments/tutorials/a04_ai_api.md) | MVP, HTTP POST, JSON (**AI part banned in the exam**) |
+| [A05 — BMI + storage](assignments/tutorials/a05_storage.md) | SQLite upsert, date query, history list |
+
 
 ## Every heading
 

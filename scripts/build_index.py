@@ -72,6 +72,12 @@ ALIASES = {
     "lookup": "17-lookup-queries.md",
     "google": "17-lookup-queries.md",
     "maps": "17-lookup-queries.md",
+    "assignment": "assignments/README.md",
+    "a02": "assignments/tutorials/a02_bmi.md",
+    "a03": "assignments/tutorials/a03_enhanced_bmi.md",
+    "a04": "assignments/tutorials/a04_ai_api.md",
+    "a05": "assignments/tutorials/a05_storage.md",
+    "bmi": "assignments/tutorials/a02_bmi.md",
 }
 
 def slug(text: str) -> str:
@@ -120,6 +126,19 @@ def main():
     ]
     for alias, page in sorted(ALIASES.items()):
         lines.append(f"| {alias} | [{page[:-3]}]({page}) |")
+
+    lines += [
+        "",
+        "## Coursework tours",
+        "",
+        "| Tour | Covers |",
+        "|---|---|",
+        "| [A02 — BMI](assignments/tutorials/a02_bmi.md) | Two screens, extras, validation |",
+        "| [A03 — Enhanced BMI](assignments/tutorials/a03_enhanced_bmi.md) | Age/gender branch, prefs, dialog |",
+        "| [A04 — BMI + AI API](assignments/tutorials/a04_ai_api.md) | MVP, HTTP POST, JSON (**AI part banned in the exam**) |",
+        "| [A05 — BMI + storage](assignments/tutorials/a05_storage.md) | SQLite upsert, date query, history list |",
+        "",
+    ]
 
     lines += ["", "## Every heading", ""]
     for page in PAGES:

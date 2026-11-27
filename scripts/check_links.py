@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LINK = re.compile(r"\[[^\]]*\]\(([^)#]+)(?:#[^)]*)?\)")
 
 missing = []
-for page in sorted(ROOT.glob("*.md")):
+for page in sorted(ROOT.rglob("*.md")):
     text = page.read_text(encoding="utf-8")
     for target in LINK.findall(text):
         if target.startswith(("http://", "https://", "mailto:")):
@@ -21,4 +21,4 @@ if missing:
     for page, target in missing:
         print(f"MISSING {page} -> {target}")
     sys.exit(1)
-print(f"all links resolve in {len(list(ROOT.glob('*.md')))} pages")
+print(f"all links resolve in {len(list(ROOT.rglob('*.md')))} pages")

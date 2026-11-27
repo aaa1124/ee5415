@@ -54,6 +54,7 @@ Confirm anything that matters with the TA or invigilator.
 | [`15-walkthroughs.md`](15-walkthroughs.md) | Two complete apps, every file |
 | [`16-imports-api-shortcuts.md`](16-imports-api-shortcuts.md) | Imports, API levels, Studio shortcuts |
 | [`17-lookup-queries.md`](17-lookup-queries.md) | What to Google when it is not here |
+| [`assignments/`](assignments/README.md) | Code tours of A02–A05: how each assignment was built |
 
 ## Conventions
 
