@@ -1019,6 +1019,7 @@ Then paste `app/build.gradle` → **Sync Now** → run again. Then paste the man
     <string name="hint_name">Your name</string>
     <string name="btn_hello">Say hello</string>
     <string name="msg_hello">Hello from the layout</string>
+    <string name="msg_required">Required</string>
 
     <string name="label_email">Email</string>
     <string name="hint_email">name@example.com</string>
@@ -1219,7 +1220,7 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.say_hello).setOnClickListener(v -> {
             String text = name.getText().toString().trim();
             if (text.isEmpty()) {
-                name.setError(getString(R.string.hint_name));
+                name.setError(getString(R.string.msg_required));
                 return;
             }
             output.setText(getString(R.string.msg_hello) + ": " + text);
