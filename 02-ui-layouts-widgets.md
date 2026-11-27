@@ -4,7 +4,7 @@
 
 **Assumed settings:** Java, AndroidX, `compileSdk 32`, `minSdk 21`, `findViewById` — no ViewBinding.
 
-**How to use this page.** Each layout listing is a complete replacement for `res/layout/activity_main.xml`. Each Java listing is a complete replacement for `MainActivity.java`. Copy one section, run it, move on. No manifest edit is needed because `MainActivity` is already the launcher. The per-widget XML blocks are elements to paste **inside** an existing `LinearLayout`; the complete widget file is in [Widget playground](#widget-playground-complete-files).
+**How to use this page.** Each layout file listing is a complete replacement for `res/layout/activity_main.xml`. Each full Java listing is a complete replacement for `MainActivity.java`. Copy one section, run it, move on. No manifest edit is needed because `MainActivity` is already the launcher. Per-widget blocks are the exact XML element or Java lines to paste into an existing layout or the complete class; the full widget files are in [Widget playground](#widget-playground-complete-files).
 
 **Ctrl+F:** linear layout · relative · frame · table · scrollview · constraint · textview · edittext · inputtype · button · imageview · checkbox · radiogroup · spinner · switch · seekbar · ratingbar · progressbar · calendarview · datepicker · validation · toast · snackbar · dp sp · 0dp · landscape · values-zh · shape · setimageresource · strings
 
@@ -330,8 +330,8 @@ public class MainActivity extends AppCompatActivity {
 </FrameLayout>
 ```
 
-**What to change:** `layout_gravity` on each child; the first child is the back layer.
-**Check it works:** the label sits over the bottom-left of the image, the button and the label stays over the image.
+**What to change:** `layout_gravity` on the overlay; the first child is the back layer.
+**Check it works:** the label sits over the bottom-left corner of the image.
 **Traps:**
 - Children stack in document order; the last one is on top.
 - `layout_gravity` positions the child inside the FrameLayout; `gravity` positions content inside the child.
@@ -1685,7 +1685,7 @@ The system picks the most specific qualifier and falls back key by key; the layo
 
 - [ ] Package line replaced in every Java file; `namespace` in `app/build.gradle` matches.
 - [ ] `setContentView(R.layout.activity_main)` comes before every `findViewById`.
-- [ ] Every `R.id.x` exists in the layout you are actually using.
+- [ ] Every `R.id.<name>` exists in the layout you are actually using.
 - [ ] Every `@string` and `@drawable` reference exists; no red resource names.
 - [ ] `dp` for sizes, `sp` for text, `0dp` only with anchors or weight.
 - [ ] `layout-land/activity_main.xml` has every id used by Java.

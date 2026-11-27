@@ -336,7 +336,7 @@ Declare the Activity in the manifest:
 **Check it works**
 
 1. Launch the screen: the TextView immediately shows “Not charging” or “Charging”, plus a percentage.
-2. `adb shell dumpsys battery set ac 1` then `adb shell dumpsys battery set ac 0`; the text changes (or changes when the emulator battery state changes). Reset with `adb shell dumpsys battery reset`.
+2. `adb shell dumpsys battery set status 2` (charging), then `adb shell dumpsys battery set status 3` (discharging); the text changes. Reset with `adb shell dumpsys battery reset`.
 3. Rotate or press Home and return: no `IntentReceiverLeaked` in logcat.
 4. Close the Activity: no crash.
 
@@ -493,7 +493,7 @@ A manifest receiver is a fresh object created by the system for the broadcast. I
 
 1. Launch the receiver screen.
 2. Tap **Send ping**: logcat shows `PingReceiver: received: Ping from the activity`, and a Toast appears.
-3. Put the app in the background (Home), then trigger the send from a visible screen again; it still arrives while the app is foreground.
+3. Tap **Send ping** twice: two Toasts, no crash, two logcat lines.
 4. No `SecurityException`, no “Unable to start receiver”.
 
 **Traps**

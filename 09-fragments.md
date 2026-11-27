@@ -2,7 +2,7 @@
 
 **Use this page when** the paper says *fragment*, *two panes*, *tabs*, or *reusable screen section*. **Skip it** when two Activities will do — a second Activity is less code and fewer crashes in a timed build.
 
-Every listing uses the package `com.example.lab`. Replace it with the package Android Studio generated, **including the `android:name="com.example.lab.HelloFragment"` strings in XML**. A stale package in `android:name` is the classic `InflateException: Binary XML file ... ClassNotFoundException`.
+Every listing uses the package `com.example.lab`. Replace it with the package Android Studio generated, **including the `android:name="com.example.lab.HelloFragment"` strings in XML**. A stale package in `android:name` is the classic `InflateException` (class not found) at launch.
 
 ## 1. Static vs dynamic
 

@@ -74,7 +74,7 @@ The check is about the **view hierarchy's** thread, which for a normal app is th
 **Traps**
 
 - Blocking the main thread does not throw; it freezes the app and ends in an ANR.
-- `Toast.makeText(...).show()` from a worker throws `RuntimeException: Can't toast on a thread that has not called Looper.prepare()`; post it.
+- `Toast.makeText(...).show()` from a worker is not reliable: without a `Looper` on that thread it can throw `RuntimeException: Can't toast on a thread that has not called Looper.prepare()`. Post it.
 - `runOnUiThread` after `finish()` still runs — the view is merely detached. Guard it.
 - A `Handler` built on a worker thread that has no `Looper` throws at construction.
 
@@ -116,7 +116,7 @@ The check is about the **view hierarchy's** thread, which for a normal app is th
 
 **Check it works**
 
-- The app installs and opens on the executor screen with no title-bar crash.
+- The app installs and opens on the executor screen; the title bar reads "Threads".
 - `adb shell dumpsys activity activities | grep mResumedActivity` shows `.ThreadsActivity` (or the launcher screen you kept).
 
 **Traps**
@@ -352,7 +352,7 @@ public class ThreadsActivity extends AppCompatActivity {
 
 ## 5. Pattern: ExecutorService + Handler
 
-The whole shape is four lines: create the executor once, `execute` a lambda, do the work, `post` the result.
+The whole shape is three lines: create the executor once, `execute` a lambda, do the work, `post` the result.
 
 ```text
 field:   io   = Executors.newSingleThreadExecutor()
@@ -475,7 +475,7 @@ The lambda passed to `execute` holds a reference to the Activity (through `statu
 
 **What to change**
 
-- Keep both calls in every Activity that owns an executor or a handler.
+- Keep the cleanup calls in every Activity that owns an executor or a handler.
 - If the executor is shared app-wide (a singleton), do **not** shut it down per Activity; only remove the handler callbacks.
 
 **Check it works**
@@ -491,7 +491,7 @@ The lambda passed to `execute` holds a reference to the Activity (through `statu
 
 ## 9. Pattern: AsyncTask (legacy form)
 
-`AsyncTask` still compiles on `compileSdk 32`, but it is deprecated. Use it only when the paper or the lecture explicitly names it; otherwise the executor form is shorter and survives rotation no better or worse, but with less ceremony.
+`AsyncTask` still compiles on `compileSdk 32`, but it is deprecated. Use it only when the paper or the lecture explicitly names it; otherwise the executor form is less code and no more fragile across rotation.
 
 **`app/src/main/res/layout/activity_async_task.xml`**
 

@@ -12,7 +12,7 @@ Every listing uses `com.example.lab`; replace it with your project package.
 | Home / app to background | `onPause` → `onStop` → (`onSaveInstanceState`) | Stopped |
 | Return from Home, same process | `onRestart` → `onStart` → `onResume` | Resumed |
 | Another Activity covers it, then Back | `onPause` → `onStop` → *other Activity* → `onRestart` → `onStart` → `onResume` | Resumed |
-| Dialog on top of the same Activity | `onPause` → `onResume` | Resumed |
+| Dialog-themed Activity on top (translucent) | `onPause` → `onResume` | Resumed |
 | **Rotate** | `onPause` → `onStop` → `onSaveInstanceState` → `onDestroy` → `onCreate` → `onStart` → `onRestoreInstanceState` → `onResume` | Resumed |
 | Back / `finish()` | `onPause` → `onStop` → `onDestroy` | Destroyed |
 | Process killed in the background, then return | `onCreate` → `onStart` → `onRestoreInstanceState` → `onResume` | Resumed |
@@ -23,6 +23,7 @@ Notes:
 - `onSaveInstanceState` runs after `onStop` when your app targets API 28+ (this project targets 32). Do not depend on the exact slot; the point is that it runs before `onDestroy` on a rotation.
 - `onRestoreInstanceState` is optional to override; most apps restore in `onCreate` from the same `Bundle`.
 - A dialog-hosted Activity pauses the one below but does not stop it, so `onStart` does not run again when the dialog closes.
+- A plain `AlertDialog` is a window owned by the Activity, not an Activity of its own: showing it does not pause or stop anything. The row above is for a translucent, dialog-themed **Activity**.
 
 <details><summary>Why</summary>
 
@@ -307,7 +308,7 @@ private final Runnable tick = new Runnable() {
 Lifecycle lines:
 
 ```java
-// end of onCreate, after timerView = findViewById(R.id.timer_view);
+// end of onCreate, after timerView is assigned from your layout
 if (savedInstanceState != null) {
     startElapsed = savedInstanceState.getLong(KEY_START, SystemClock.elapsedRealtime());
 } else {
@@ -367,7 +368,7 @@ A `ViewModel` is the alternative: hold `startElapsed` and a `MutableLiveData<Lon
 
 ## 6. `isFinishing()` and `isDestroyed()`
 
-Inside a main-thread callback that arrived late:
+Inside a main-thread callback that arrived late (`main` is the main-thread Handler, `resultView` is an Activity field):
 
 ```java
 main.post(() -> {

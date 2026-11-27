@@ -1003,7 +1003,7 @@ Then paste `app/build.gradle` → **Sync Now** → run again. Then paste the man
 
 **Assumed settings:** Java, AndroidX, `compileSdk 32`, `minSdk 21`, `findViewById` — no ViewBinding.
 
-**How to use this page.** Each layout listing is a complete replacement for `res/layout/activity_main.xml`. Each Java listing is a complete replacement for `MainActivity.java`. Copy one section, run it, move on. No manifest edit is needed because `MainActivity` is already the launcher. The per-widget XML blocks are elements to paste **inside** an existing `LinearLayout`; the complete widget file is in [Widget playground](#widget-playground-complete-files).
+**How to use this page.** Each layout file listing is a complete replacement for `res/layout/activity_main.xml`. Each full Java listing is a complete replacement for `MainActivity.java`. Copy one section, run it, move on. No manifest edit is needed because `MainActivity` is already the launcher. Per-widget blocks are the exact XML element or Java lines to paste into an existing layout or the complete class; the full widget files are in [Widget playground](#widget-playground-complete-files).
 
 **Ctrl+F:** linear layout · relative · frame · table · scrollview · constraint · textview · edittext · inputtype · button · imageview · checkbox · radiogroup · spinner · switch · seekbar · ratingbar · progressbar · calendarview · datepicker · validation · toast · snackbar · dp sp · 0dp · landscape · values-zh · shape · setimageresource · strings
 
@@ -1329,8 +1329,8 @@ public class MainActivity extends AppCompatActivity {
 </FrameLayout>
 ```
 
-**What to change:** `layout_gravity` on each child; the first child is the back layer.
-**Check it works:** the label sits over the bottom-left of the image, the button and the label stays over the image.
+**What to change:** `layout_gravity` on the overlay; the first child is the back layer.
+**Check it works:** the label sits over the bottom-left corner of the image.
 **Traps:**
 - Children stack in document order; the last one is on top.
 - `layout_gravity` positions the child inside the FrameLayout; `gravity` positions content inside the child.
@@ -2684,7 +2684,7 @@ The system picks the most specific qualifier and falls back key by key; the layo
 
 - [ ] Package line replaced in every Java file; `namespace` in `app/build.gradle` matches.
 - [ ] `setContentView(R.layout.activity_main)` comes before every `findViewById`.
-- [ ] Every `R.id.x` exists in the layout you are actually using.
+- [ ] Every `R.id.<name>` exists in the layout you are actually using.
 - [ ] Every `@string` and `@drawable` reference exists; no red resource names.
 - [ ] `dp` for sizes, `sp` for text, `0dp` only with anchors or weight.
 - [ ] `layout-land/activity_main.xml` has every id used by Java.
@@ -3650,7 +3650,7 @@ The check is about the **view hierarchy's** thread, which for a normal app is th
 **Traps**
 
 - Blocking the main thread does not throw; it freezes the app and ends in an ANR.
-- `Toast.makeText(...).show()` from a worker throws `RuntimeException: Can't toast on a thread that has not called Looper.prepare()`; post it.
+- `Toast.makeText(...).show()` from a worker is not reliable: without a `Looper` on that thread it can throw `RuntimeException: Can't toast on a thread that has not called Looper.prepare()`. Post it.
 - `runOnUiThread` after `finish()` still runs — the view is merely detached. Guard it.
 - A `Handler` built on a worker thread that has no `Looper` throws at construction.
 
@@ -3692,7 +3692,7 @@ The check is about the **view hierarchy's** thread, which for a normal app is th
 
 **Check it works**
 
-- The app installs and opens on the executor screen with no title-bar crash.
+- The app installs and opens on the executor screen; the title bar reads "Threads".
 - `adb shell dumpsys activity activities | grep mResumedActivity` shows `.ThreadsActivity` (or the launcher screen you kept).
 
 **Traps**
@@ -3928,7 +3928,7 @@ public class ThreadsActivity extends AppCompatActivity {
 
 ## 5. Pattern: ExecutorService + Handler
 
-The whole shape is four lines: create the executor once, `execute` a lambda, do the work, `post` the result.
+The whole shape is three lines: create the executor once, `execute` a lambda, do the work, `post` the result.
 
 ```text
 field:   io   = Executors.newSingleThreadExecutor()
@@ -4051,7 +4051,7 @@ The lambda passed to `execute` holds a reference to the Activity (through `statu
 
 **What to change**
 
-- Keep both calls in every Activity that owns an executor or a handler.
+- Keep the cleanup calls in every Activity that owns an executor or a handler.
 - If the executor is shared app-wide (a singleton), do **not** shut it down per Activity; only remove the handler callbacks.
 
 **Check it works**
@@ -4067,7 +4067,7 @@ The lambda passed to `execute` holds a reference to the Activity (through `statu
 
 ## 9. Pattern: AsyncTask (legacy form)
 
-`AsyncTask` still compiles on `compileSdk 32`, but it is deprecated. Use it only when the paper or the lecture explicitly names it; otherwise the executor form is shorter and survives rotation no better or worse, but with less ceremony.
+`AsyncTask` still compiles on `compileSdk 32`, but it is deprecated. Use it only when the paper or the lecture explicitly names it; otherwise the executor form is less code and no more fragile across rotation.
 
 **`app/src/main/res/layout/activity_async_task.xml`**
 
@@ -6122,7 +6122,7 @@ public class DrawerActivity extends AppCompatActivity {
 
 **Use this page when** the paper says *fragment*, *two panes*, *tabs*, or *reusable screen section*. **Skip it** when two Activities will do — a second Activity is less code and fewer crashes in a timed build.
 
-Every listing uses the package `com.example.lab`. Replace it with the package Android Studio generated, **including the `android:name="com.example.lab.HelloFragment"` strings in XML**. A stale package in `android:name` is the classic `InflateException: Binary XML file ... ClassNotFoundException`.
+Every listing uses the package `com.example.lab`. Replace it with the package Android Studio generated, **including the `android:name="com.example.lab.HelloFragment"` strings in XML**. A stale package in `android:name` is the classic `InflateException` (class not found) at launch.
 
 ## 1. Static vs dynamic
 
@@ -7073,7 +7073,7 @@ Declare the Activity in the manifest:
 **Check it works**
 
 1. Launch the screen: the TextView immediately shows “Not charging” or “Charging”, plus a percentage.
-2. `adb shell dumpsys battery set ac 1` then `adb shell dumpsys battery set ac 0`; the text changes (or changes when the emulator battery state changes). Reset with `adb shell dumpsys battery reset`.
+2. `adb shell dumpsys battery set status 2` (charging), then `adb shell dumpsys battery set status 3` (discharging); the text changes. Reset with `adb shell dumpsys battery reset`.
 3. Rotate or press Home and return: no `IntentReceiverLeaked` in logcat.
 4. Close the Activity: no crash.
 
@@ -7230,7 +7230,7 @@ A manifest receiver is a fresh object created by the system for the broadcast. I
 
 1. Launch the receiver screen.
 2. Tap **Send ping**: logcat shows `PingReceiver: received: Ping from the activity`, and a Toast appears.
-3. Put the app in the background (Home), then trigger the send from a visible screen again; it still arrives while the app is foreground.
+3. Tap **Send ping** twice: two Toasts, no crash, two logcat lines.
 4. No `SecurityException`, no “Unable to start receiver”.
 
 **Traps**
@@ -7301,7 +7301,7 @@ Every listing uses `com.example.lab`; replace it with your project package.
 | Home / app to background | `onPause` → `onStop` → (`onSaveInstanceState`) | Stopped |
 | Return from Home, same process | `onRestart` → `onStart` → `onResume` | Resumed |
 | Another Activity covers it, then Back | `onPause` → `onStop` → *other Activity* → `onRestart` → `onStart` → `onResume` | Resumed |
-| Dialog on top of the same Activity | `onPause` → `onResume` | Resumed |
+| Dialog-themed Activity on top (translucent) | `onPause` → `onResume` | Resumed |
 | **Rotate** | `onPause` → `onStop` → `onSaveInstanceState` → `onDestroy` → `onCreate` → `onStart` → `onRestoreInstanceState` → `onResume` | Resumed |
 | Back / `finish()` | `onPause` → `onStop` → `onDestroy` | Destroyed |
 | Process killed in the background, then return | `onCreate` → `onStart` → `onRestoreInstanceState` → `onResume` | Resumed |
@@ -7312,6 +7312,7 @@ Notes:
 - `onSaveInstanceState` runs after `onStop` when your app targets API 28+ (this project targets 32). Do not depend on the exact slot; the point is that it runs before `onDestroy` on a rotation.
 - `onRestoreInstanceState` is optional to override; most apps restore in `onCreate` from the same `Bundle`.
 - A dialog-hosted Activity pauses the one below but does not stop it, so `onStart` does not run again when the dialog closes.
+- A plain `AlertDialog` is a window owned by the Activity, not an Activity of its own: showing it does not pause or stop anything. The row above is for a translucent, dialog-themed **Activity**.
 
 <details><summary>Why</summary>
 
@@ -7596,7 +7597,7 @@ private final Runnable tick = new Runnable() {
 Lifecycle lines:
 
 ```java
-// end of onCreate, after timerView = findViewById(R.id.timer_view);
+// end of onCreate, after timerView is assigned from your layout
 if (savedInstanceState != null) {
     startElapsed = savedInstanceState.getLong(KEY_START, SystemClock.elapsedRealtime());
 } else {
@@ -7656,7 +7657,7 @@ A `ViewModel` is the alternative: hold `startElapsed` and a `MutableLiveData<Lon
 
 ## 6. `isFinishing()` and `isDestroyed()`
 
-Inside a main-thread callback that arrived late:
+Inside a main-thread callback that arrived late (`main` is the main-thread Handler, `resultView` is an Activity field):
 
 ```java
 main.post(() -> {
